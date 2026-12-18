@@ -1,3 +1,4 @@
+import { existsSync, chmodSync, unlinkSync } from 'node:fs';
 import { ValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
@@ -17,6 +18,15 @@ async function bootstrap() {
     }),
   );
 
-  await app.listen(process.env.PORT ?? 3000);
+  const socketPath = process.env.SOCKET_PATH;
+  if (socketPath) {
+    if (existsSync(socketPath)) {
+      unlinkSync(socketPath);
+    }
+    await app.listen(socketPath);
+    chmodSync(socketPath, 0o777);
+  } else {
+    await app.listen(process.env.PORT ?? 3000);
+  }
 }
 await bootstrap();
