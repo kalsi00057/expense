@@ -4,7 +4,7 @@ generator client {
 }
 
 datasource db {
-  provider = "mysql"
+  provider = "sqlite"
 }
 
 enum TransactionType {
@@ -13,10 +13,10 @@ enum TransactionType {
 }
 
 model User {
-  id           String        @id @default(uuid()) @db.VarChar(36)
-  name         String        @db.VarChar(100)
-  email        String        @unique @db.VarChar(150)
-  passwordHash String        @db.VarChar(255)
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
   accounts     Account[]
   categories   Category[]
   transactions Transaction[]
@@ -24,10 +24,10 @@ model User {
 }
 
 model Account {
-  id             String        @id @default(uuid()) @db.VarChar(36)
-  userId         String        @db.VarChar(36)
-  accountName    String        @db.VarChar(100)
-  openingBalance Decimal       @default(0) @db.Decimal(15, 2)
+  id             String        @id @default(uuid())
+  userId         String
+  accountName    String
+  openingBalance Decimal       @default(0)
   user           User          @relation(fields: [userId], references: [id])
   transactions   Transaction[]
   createdAt      DateTime      @default(now())
@@ -36,12 +36,12 @@ model Account {
 }
 
 model Category {
-  id           String            @id @default(uuid()) @db.VarChar(36)
-  userId       String            @db.VarChar(36)
-  name         String            @db.VarChar(100)
+  id           String            @id @default(uuid())
+  userId       String
+  name         String
   type         TransactionType
-  color        String?           @db.VarChar(20)
-  icon         String?           @db.VarChar(50)
+  color        String?
+  icon         String?
   isActive     Boolean           @default(true)
   user         User              @relation(fields: [userId], references: [id])
   transactions Transaction[]
@@ -50,14 +50,14 @@ model Category {
 }
 
 model Transaction {
-  id              String            @id @default(uuid()) @db.VarChar(36)
-  userId          String            @db.VarChar(36)
-  accountId       String            @db.VarChar(36)
-  categoryId      String?           @db.VarChar(36)
+  id              String            @id @default(uuid())
+  userId          String
+  accountId       String
+  categoryId      String?
   type            TransactionType
-  amount          Decimal           @db.Decimal(15, 2)
-  source          String?           @db.VarChar(150)
-  remarks         String?           @db.Text
+  amount          Decimal
+  source          String?
+  remarks         String?
   transactionDate DateTime
   createdAt       DateTime          @default(now())
   updatedAt       DateTime          @updatedAt

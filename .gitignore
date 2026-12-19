@@ -6,8 +6,12 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 
-# Prisma generated client
+# Prisma generated client and local SQLite database
 backend/src/generated/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
 
 # Environment variables
 .env
